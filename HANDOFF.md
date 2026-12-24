@@ -155,6 +155,8 @@
 - `index.html` を直したら、必ず `python3 tools/site.py https://takacookie0214-sketch.github.io/GoGo_Anthropic/ docs` で `docs/` を作り直してからコミットする。`docs/` を直接直さない。
 - 挑戦状のリンクは開いている場所から作る。カード画像だけは引数のURLを使う。
 
+- iPhone のダブルタップ拡大は、`touch-action`、`touchend` の `preventDefault`、viewport の3つで止めている。外さない。
+
 ### 軽さと画質（2026-12-24 から）
 
 - ビルは `inst` で作った `InstancedMesh` を台帳として隠し（`visible=false`）、`cull` が見えている分だけを `bld.R` へ詰め直して描く。距離に合わせて4種類の形を使う。壊れたビルは必ず一番細かい形。
