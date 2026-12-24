@@ -1105,7 +1105,7 @@ function poseWall(){const l=P.wl;WF.addScaledVector(WN,-WF.dot(WN)).normalize();
 // 頂上の展望デッキ
 {const m=new THREE.MeshStandardMaterial({color:'#5a5f78',metalness:.9,roughness:.3}),a=add(new THREE.Mesh(new THREE.CylinderGeometry(DECKR,DECKR*.55,3.2,64),m));a.position.set(0,DECK-1.6,0);for(const[r,c,k,w]of[[DECKR,'#ff7a40',2.6,.22],[DECKR*.62,'#53e4ff',1.8,.1],[DECKR*.3,'#ffd36a',1.6,.08]]){const o=add(new THREE.Mesh(new THREE.TorusGeometry(r,w,8,96).rotateX(PI/2),glow(c,k)));o.position.set(0,DECK+.02,0)}}
 
-const snd={c:null,mute:false,on(){if(this.c)return this.c.resume?.();try{const C=this.c=new(window.AudioContext||window.webkitAudioContext)(),m=this.m=C.createGain();m.gain.value=this.mute?0:.5;m.connect(C.destination);const f=this.f=C.createBiquadFilter();f.type='lowpass';f.frequency.value=200;const g=this.g=C.createGain();g.gain.value=0;f.connect(g);g.connect(m);this.o=[55,55.7,110.4].map(q=>{const o=C.createOscillator();o.type='sawtooth';o.frequency.value=q;o.connect(f);o.start();return[o,q]});const x=this.x=C.createDynamicsCompressor();x.threshold.value=-16;x.knee.value=8;x.ratio.value=7;x.attack.value=.002;x.release.value=.16;x.connect(m);setTimeout(()=>this.bake(),30);setTimeout(()=>BGM.start(),400)}catch(e){this.c=null}},
+const snd={c:null,mute:false,on(){if(this.c)return this.c.resume?.();this.born=performance.now();try{const C=this.c=new(window.AudioContext||window.webkitAudioContext)(),m=this.m=C.createGain();m.gain.value=this.mute?0:.5;m.connect(C.destination);const f=this.f=C.createBiquadFilter();f.type='lowpass';f.frequency.value=200;const g=this.g=C.createGain();g.gain.value=0;f.connect(g);g.connect(m);this.o=[55,55.7,110.4].map(q=>{const o=C.createOscillator();o.type='sawtooth';o.frequency.value=q;o.connect(f);o.start();return[o,q]});const x=this.x=C.createDynamicsCompressor();x.threshold.value=-16;x.knee.value=8;x.ratio.value=7;x.attack.value=.002;x.release.value=.16;x.connect(m);setTimeout(()=>this.bake(),30);setTimeout(()=>BGM.start(),400)}catch(e){this.c=null}},
   // 機銃と爆発の音は、最初に1回だけ波形を作っておく。小さいスピーカーでも重く聞こえるよう、中音を歪ませて足す
   bake(){if(this.w||!this.c)return;const R=32000,rnd=()=>Math.random()*2-1,lp=f=>1-Math.exp(-TAU*f/R),fin=(d,dr,v)=>{let k=0;const n=d.length;for(let i=0;i<n;i++){d[i]=Math.tanh(d[i]*dr)*min(1,(n-i)/(R*.03));k=max(k,abs(d[i]))}for(let i=0;i<n;i++)d[i]*=v/k;const b=this.c.createBuffer(1,n,R);b.getChannelData(0).set(d);return b};
     // 1発: 破裂 + 沈む胴鳴り + 火薬の風圧 + 機関部の金属音
@@ -1149,7 +1149,10 @@ const BGM={n:null,g:null,busy:false,BAR:4*60/108,
   stop(){if(!this.n)return;const n=this.n,t=snd.c.currentTime;this.g.gain.setTargetAtTime(0,t,.12);n.stop(t+.8);this.n=this.g=null},
   // メニューでは控えめ、大技のビーム中は下げる
   tick(){if(this.g)this.g.gain.setTargetAtTime(!play?.16:BE.st||this.dk>snd.c.currentTime?.12:.3,snd.c.currentTime,this.dk>snd.c.currentTime?.05:.4)}};
-document.addEventListener('visibilitychange',()=>{const c=snd.c;if(c)document.hidden?c.suspend?.():c.resume?.()});
+// 別の画面へ行って戻った時。iPhone は resume が効かなかったり、動いているのに無音だったりするので、戻って最初に触った時に音の出口ごと作り直す
+snd.reset=function(){const old=this.c;if(!old)return;this.c=null;BGM.n=BGM.g=null;BGM.dk=0;this.stale=false;this.on();try{old.close()?.catch?.(()=>{})}catch(e){}};
+document.addEventListener('visibilitychange',()=>{const c=snd.c;if(!c)return;if(document.hidden){snd.stale=touch;c.suspend?.()?.catch?.(()=>{})}else if(!touch)c.resume?.()?.catch?.(()=>{})});
+for(const k of['pointerup','touchend','click','keydown'])addEventListener(k,()=>{const c=snd.c;if(!c||document.hidden)return;if(snd.stale||c.state!=='running'&&performance.now()-snd.born>1500)snd.reset();else if(c.state!=='running')c.resume?.()?.catch?.(()=>{})},{capture:true,passive:true});
 
 /* ================= 遊び ================= */
 const COURSES={
