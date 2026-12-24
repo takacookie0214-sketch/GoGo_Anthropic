@@ -124,7 +124,14 @@ body:not([data-mode=walk]) #pad [data-k=KeyQ]::before,#pad [data-k=KeyB]::before
 @container (max-width:760px){#tricks table{font-size:11px}#tricks th,#tricks td{padding:3px 8px 3px 0}}
 @container (max-height:345px){.touch #rec{left:178px!important;top:84px!important}#medal{margin-top:6px!important}#medal b{width:32px!important;height:44px!important;font-size:17px!important}.touch #toast{top:112px;right:246px}#score{font-size:58px!important}#rows{margin-top:5px!important}#rbtn{margin-top:8px!important}#result{padding-top:6px!important;padding-bottom:6px!important}}
 .touch #aim svg{left:-19px;top:-19px;width:38px;height:38px;opacity:.7}#aim{transition:opacity .2s}#aim.quiet{opacity:.3}.touch #aim.quiet{opacity:0}
-.touch #lever{right:calc(max(14px,env(safe-area-inset-right,0px)) - 11px);bottom:122px;width:32px;height:clamp(56px,calc(100cqh - 240px),130px)}#lever::before,#lever i{left:14px!important}#lever b{left:2px!important;bottom:-12px;width:28px!important;height:24px!important}#lever svg{width:16px!important;height:16px!important}.lab #lever::after{display:none}
+.touch #lever{right:calc(max(14px,env(safe-area-inset-right,0px)) - 13px);bottom:104px;width:28px;height:clamp(56px,calc(100cqh - 206px),120px)}#lever::before,#lever i{left:12px!important}#lever b{left:0!important;bottom:-12px;width:28px!important;height:24px!important}#lever svg{width:16px!important;height:16px!important}.lab #lever::after{display:none}
+/* スマホの計器とボタンは約8割。押せる範囲は見た目より広く取る。#stick は JS が transform で動かすので scale を使わない */
+.touch #pad{scale:.8}.touch #map{scale:.8;transform-origin:100% 0}.touch #bar{scale:.82;transform-origin:100% 0;right:98px!important}.touch #place{scale:.82;transform-origin:0 0}.touch #dial{scale:.82;transform-origin:0 0;top:47px!important}
+.touch #rec{top:101px!important}.touch #bar button::after,.touch #esc::after{content:"";position:absolute;inset:-6px -2px -10px}.touch #bar button,.touch #esc{position:relative}
+.touch.lab #pad button::after{font-size:11px;bottom:11px}.touch.lab #pad .p0::after{font-size:14px;bottom:17px}
+.touch #stick{width:104px;height:104px;margin:-52px 0 0 -52px}.touch #stick i{width:42px;height:42px;left:31px;top:31px}
+.touch #race b{font-size:27px}.touch #race{font-size:12px}.touch #glide{right:150px;bottom:14px;width:100px;height:40px;font-size:13px}
+@container (max-height:345px){.touch #rec{left:150px!important;top:66px!important}}
 /* オプション */
 #opt{position:absolute;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:290px;padding:14px 20px 14px;display:grid;gap:8px;isolation:isolate;pointer-events:auto}#opt[hidden]{display:none}#opt::before{content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-4deg);background:var(--slit),#150c2df2;box-shadow:inset 3px 0 0 var(--pk),0 0 0 1px #ffffff1f,0 10px 40px #000a}
 #opt>b{font-style:italic;font-size:16px}#opt button{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:15px;font-weight:700;color:#fff}#opt i{width:46px;height:24px;transform:skewX(-10deg);background:#ffffff26;position:relative}#opt i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:#cfc3dd;transition:left .15s}#opt [aria-checked=true] i{background:var(--sun)}#opt [aria-checked=true] i::after{left:25px;background:#fff}#opt #optx{justify-content:center;font-style:italic;background:#ffffff14}#opt button:focus-visible{outline:2px solid #fff}
@@ -651,11 +658,11 @@ const letGo=()=>{for(const k in K)K[k]=0;st.x=st.y=0;drag=lookP=null;eye.btn.cle
 const eye={y:0,p:0,at:-9,btn:new Set()},eyeReset=()=>{eye.y=eye.p=0;eye.at=-9};
 const OPT={x:0,y:0};try{Object.assign(OPT,JSON.parse(localStorage.getItem('jouka-opt'))||{})}catch(e){}
 function lookBy(dx,dy){if(!play||game.over)return;if(OPT.x)dx=-dx;if(OPT.y)dy=-dy;if(P.mode==='walk'&&!P.g&&!P.ws&&!P.wl){P.yaw-=dx*.006;P.look=clamp(P.look-dy*.005,-1.2,1.1)}else{eye.y=(eye.y-dx*.0085+PI*3)%TAU-PI;eye.p=clamp(eye.p-dy*.005,-1.1,1);eye.at=P.clk}}
-const cv=$('c');let lookP=null;const nub=()=>{$('stick').firstChild.style.transform=`translate(${st.x*42}px,${st.y*42}px)`},home=()=>{$('stick').style.transform=`translate(${min(118,W0*.16)}px,${H0-92}px)`;$('stick').classList.remove('live');nub()};
+const cv=$('c');let lookP=null;const nub=()=>{$('stick').firstChild.style.transform=`translate(${st.x*34}px,${st.y*34}px)`},home=()=>{$('stick').style.transform=`translate(${min(118,W0*.16)}px,${H0-92}px)`;$('stick').classList.remove('live');nub()};
 const lp=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
 cv.addEventListener('pointermove',e=>{const[x,y]=lp(e);if(document.pointerLockElement){P.yaw-=e.movementX*.0026*(OPT.x?-1:1);P.look=clamp(P.look-e.movementY*.0022*(OPT.y?-1:1),-1.2,1.1);st.x=st.y=0}
   else if(e.pointerType==='mouse'){if(touch)return;st.mx=x/W0*2-1;st.my=1-y/H0*2;st.x=clamp(st.mx*1.2,-1,1);st.y=clamp(-st.my*1.2,-1,1)}
-  else if(drag&&drag.id===e.pointerId){let a=(x-drag.x)/52,b=(y-drag.y)/52;const l=max(1,hypot(a,b));st.x=a/l;st.y=b/l;nub()}
+  else if(drag&&drag.id===e.pointerId){let a=(x-drag.x)/44,b=(y-drag.y)/44;const l=max(1,hypot(a,b));st.x=a/l;st.y=b/l;nub()}
   else if(lookP&&lookP.id===e.pointerId){lookBy(x-lookP.x,y-lookP.y);lookP.x=x;lookP.y=y}});
 cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){if(!play||touch)return;if(P.mode==='walk'){if(!document.pointerLockElement)try{cv.requestPointerLock?.()?.catch?.(()=>{})}catch(x){}}return}
   setTouch(true);const[x,y]=lp(e);try{cv.setPointerCapture(e.pointerId)}catch(q){}if(x<W0*.5&&!drag){drag={id:e.pointerId,x,y};st.x=st.y=0;$('stick').style.transform=`translate(${x}px,${y}px)`;$('stick').classList.add('live');nub()}else lookP={id:e.pointerId,x,y}});
