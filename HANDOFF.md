@@ -151,8 +151,9 @@
 
 ### 自分のサイトに置く版（2026-12-24 から）
 
-- `python3 tools/site.py https://名前.pages.dev/ 出力先` で、`index.html` と `thumb.jpg` と zip ができる。挑戦状のリンクは開いている場所から作る。カード画像だけは引数のURLを使う。
-- このリポジトリは公開しない。最初のコミットに個人の連絡先が残っているため。
+- 公開場所は GitHub Pages（https://takacookie0214-sketch.github.io/GoGo_Anthropic/）。このブランチの `docs/` をそのまま出す。
+- `index.html` を直したら、必ず `python3 tools/site.py https://takacookie0214-sketch.github.io/GoGo_Anthropic/ docs` で `docs/` を作り直してからコミットする。`docs/` を直接直さない。
+- 挑戦状のリンクは開いている場所から作る。カード画像だけは引数のURLを使う。
 
 ### 軽さと画質（2026-12-24 から）
 
